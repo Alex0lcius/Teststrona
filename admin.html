@@ -1,196 +1,33 @@
-<!-- ========================= -->
-<!-- admin.html -->
-<!-- WRZUCANIE ZDJĘĆ Z KOMPUTERA -->
-<!-- ========================= -->
-
 <!DOCTYPE html>
 <html lang="pl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-  <title>Panel Admina</title>
-
-  <style>
-
-    body{
-      margin:0;
-      padding:40px;
-      background:#111;
-      color:white;
-      font-family:Arial;
-    }
-
-    h1{
-      margin-bottom:30px;
-    }
-
-    input{
-      margin-bottom:20px;
-    }
-
-    button{
-      padding:12px 20px;
-      border:none;
-      border-radius:10px;
-      cursor:pointer;
-      font-size:15px;
-    }
-
-    .photos{
-      margin-top:40px;
-
-      display:grid;
-      grid-template-columns:
-      repeat(auto-fit,minmax(250px,1fr));
-
-      gap:20px;
-    }
-
-    .photo-box{
-      background:#1e1e1e;
-      padding:15px;
-      border-radius:15px;
-    }
-
-    .photo-box img{
-      width:100%;
-      height:250px;
-      object-fit:cover;
-      border-radius:10px;
-    }
-
-    .delete-btn{
-      margin-top:10px;
-      background:#d63031;
-      color:white;
-    }
-
-  </style>
+<meta charset="UTF-8">
+<title>Admin</title>
 </head>
 <body>
 
-  <h1>Panel Admina</h1>
+<h1>Dodaj zdjęcie</h1>
 
-  <input
-    type="file"
-    id="fileInput"
-    accept="image/*"
-  >
+<p>1. Wrzuć zdjęcie na ImgBB</p>
+<p>2. Skopiuj link</p>
 
-  <br>
+<input id="url" placeholder="link do zdjęcia">
+<button onclick="add()">Dodaj</button>
 
-  <button onclick="addPhoto()">
-    Dodaj zdjęcie
-  </button>
+<script>
 
-  <div class="photos" id="photos"></div>
+function add(){
+  const url = document.getElementById("url").value;
 
-  <script>
+  let photos = JSON.parse(localStorage.getItem("photos")) || [];
+  photos.push(url);
 
-    const PASSWORD = "1234";
+  localStorage.setItem("photos", JSON.stringify(photos));
 
-    const userPassword =
-      prompt("Podaj hasło:");
+  alert("Dodano!");
+}
 
-    if(userPassword !== PASSWORD){
-
-      document.body.innerHTML =
-        "<h1>Brak dostępu</h1>";
-
-    }
-
-    const photosContainer =
-      document.getElementById("photos");
-
-    function getPhotos(){
-
-      return JSON.parse(
-        localStorage.getItem("photos")
-      ) || [];
-
-    }
-
-    function savePhotos(photos){
-
-      localStorage.setItem(
-        "photos",
-        JSON.stringify(photos)
-      );
-
-    }
-
-    function renderPhotos(){
-
-      photosContainer.innerHTML = "";
-
-      const photos = getPhotos();
-
-      photos.forEach((photo,index)=>{
-
-        const box =
-          document.createElement("div");
-
-        box.className = "photo-box";
-
-        box.innerHTML = `
-          <img src="${photo}">
-          <button
-            class="delete-btn"
-            onclick="deletePhoto(${index})"
-          >
-            Usuń zdjęcie
-          </button>
-        `;
-
-        photosContainer.appendChild(box);
-
-      });
-
-    }
-
-    function addPhoto(){
-
-      const input =
-        document.getElementById("fileInput");
-
-      const file = input.files[0];
-
-      if(!file) return;
-
-      const reader = new FileReader();
-
-      reader.onload = function(e){
-
-        const photos = getPhotos();
-
-        photos.push(e.target.result);
-
-        savePhotos(photos);
-
-        renderPhotos();
-
-      }
-
-      reader.readAsDataURL(file);
-
-    }
-
-    function deletePhoto(index){
-
-      const photos = getPhotos();
-
-      photos.splice(index,1);
-
-      savePhotos(photos);
-
-      renderPhotos();
-
-    }
-
-    renderPhotos();
-
-  </script>
+</script>
 
 </body>
 </html>
